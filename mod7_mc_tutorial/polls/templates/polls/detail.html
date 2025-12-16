@@ -1,0 +1,23 @@
+<h1>{{ question.question_text }}</h1>
+
+<form action="{% url 'polls:vote' question.id %}" method="post">
+  {% csrf_token %}
+  {{ form }}
+  <button type="submit">Vote</button>
+</form>
+
+<h2>Comments</h2>
+
+<ul>
+  {% for comment in comments %}
+    <li>{{ comment.text }} ({{ comment.created_at }})</li>
+  {% empty %}
+    <li>No comments yet.</li>
+  {% endfor %}
+</ul>
+
+<form action="{% url 'polls:add_comment' question.id %}" method="post">
+  {% csrf_token %}
+  {{ comment_form }}
+  <button type="submit">Add Comment</button>
+</form>
